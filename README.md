@@ -1,134 +1,145 @@
 # Sumit Paper Tool
 
-**Hindi Maths MCQ → PageMaker, ek click mein.**
-Sawal, options, uttar aur vyakhya ko ek simple text file mein likhiye. Tool unhe **Kruti Dev 010** font mein badal kar, **MathType** equations aur figures ke saath, seedha **Adobe PageMaker 7.0** mein type kar deta hai (A4, 2 column).
+**One-click typesetting of Hindi maths MCQ papers in Adobe PageMaker 7.0.**
 
-> Windows tool for typesetting Hindi maths MCQ papers: write questions in plain Unicode text + LaTeX equations, and it builds the PageMaker 7.0 file with Kruti Dev text, MathType equations and figures.
+Write your questions, options, answers and explanations in a plain text file. The tool converts the Hindi text to **Kruti Dev 010**, builds every equation in **MathType**, inserts figures, and types the whole paper into **PageMaker** as an A4, two-column layout.
 
-![Sumit Paper Tool ki main window](docs/screenshots/1-tool-window.png)
+![Sumit Paper Tool main window](docs/screenshots/1-tool-window.png)
 
 ---
 
-## Ye kya karta hai?
+## Why
 
-Hindi maths paper PageMaker mein banane mein sabse zyada samay teen kaam lete hain: Kruti Dev mein typing, har equation MathType mein alag banana, aur use sahi jagah lagana. Ye tool teeno kaam khud karta hai:
+Typesetting a Hindi maths paper in PageMaker usually means three slow, manual jobs: typing in Kruti Dev, building each equation in MathType one by one, and placing every equation in the right spot. Sumit Paper Tool automates all three.
 
-| Aap likhte hain | Tool banata hai |
+| You write | The tool produces |
 |---|---|
-| Hindi **Unicode** mein sawal (Google Input Tools / Windows Hindi keyboard) | **Kruti Dev 010** text |
-| Equation **LaTeX** mein, jaise `\frac{1}{2}` | **MathType** equation, text mein sahi jagah |
-| `[आकृति 1]` likh kar | `Diagrams\fig01.emf` figure |
-| `(C)` aakhri option ke baad | Sahi uttar **bold** mein |
+| Hindi in **Unicode** (Google Input Tools / Windows Hindi keyboard) | **Kruti Dev 010** text |
+| Equations in **LaTeX**, e.g. `\frac{1}{2}` | **MathType** equations, placed inline |
+| `[आकृति 1]` in the text | The figure `Diagrams\fig01.emf` |
+| The correct option after the last option, e.g. `(C)` | The correct answer in **bold** |
+
+## Features
+
+- Unicode Hindi → Kruti Dev 010 conversion
+- LaTeX → MathType equations (`.wmf`), placed automatically in PageMaker
+- Figure insertion from EMF files
+- Input validation with line-numbered error messages
+- Equation preview sheet (`eq-check.png`) before anything touches PageMaker
+- New A4 two-column publication, or append to the open publication (a backup is made first)
+- One-step setup with a Desktop shortcut and a check for required software
 
 ---
 
-## Kaise kaam karta hai (4 step)
+## How it works
 
 ```
- paper.txt + eq.txt  ──►  1. Equations check  ──►  2. PageMaker mein type karo  ──►  .pmd file taiyar
- (Notepad mein likho)     (galti yahin pakdo)       (1-2 minute, apne aap)
+ paper.txt + eq.txt  ──►  1. Equations check  ──►  2. Type into PageMaker  ──►  .pmd ready
+ (edit in Notepad)        (catch mistakes here)     (1–2 minutes, automatic)
 ```
 
-### 1. `paper.txt` mein sawal likhiye
+### 1. Write the questions in `paper.txt`
 
-Har line ek cheez hai. Line ki shuruaat ka akshar batata hai ki wo kya hai, aur hisse `|` se alag hote hain.
+Each line is one item. The prefix says what the line is, and fields are separated by `|`.
 
-![paper.txt ka namoona](docs/screenshots/2-paper-txt.png)
+![Example paper.txt](docs/screenshots/2-paper-txt.png)
 
-| Shuruaat | Matlab | Namoona |
+| Prefix | Meaning | Example |
 |---|---|---|
 | `H\|` | Heading (bold) | `H\|डेमो पेपर - गणित` |
-| `Q\|` | Sawal: number aur text | `Q\|1.\|भिन्नों [e01] और [e02] का योग है :` |
-| `O\|` | Do options; aakhri hissa = sahi uttar | `O\|(C) 1\|(D) [e05]\|(A)` |
-| `V\|` | Vyakhya (pehli line par "व्याख्या :" apne aap) | `V\|[e06]` |
-| `X\|` | Option jitni jagah chhod kar line (figure, sawal ka baaki hissa) | `X\|[आकृति 1]` |
-| `B\|` | Khaali line (har sawal ke baad) | `B\|` |
+| `Q\|` | Question: number and text | `Q\|1.\|भिन्नों [e01] और [e02] का योग है :` |
+| `O\|` | Two options; an extra last field = correct answer | `O\|(C) 1\|(D) [e05]\|(A)` |
+| `V\|` | Explanation line ("व्याख्या :" is added to the first one) | `V\|[e06]` |
+| `X\|` | Line indented like an option (figure, rest of the question) | `X\|[आकृति 1]` |
+| `B\|` | Blank line (after each question) | `B\|` |
 
-Text ke andar: `x^{2}` = power, `f_{i}` = neeche chhota, `[e07]` = equation number 7, `[आकृति 3]` = figure 3.
+Inside the text: `x^{2}` = superscript, `f_{i}` = subscript, `[e07]` = equation 7, `[आकृति 3]` = figure 3.
 
-### 2. `eq.txt` mein equations likhiye (LaTeX)
+### 2. Write the equations in `eq.txt` (LaTeX)
 
-![eq.txt ka namoona](docs/screenshots/3-eq-txt.png)
+![Example eq.txt](docs/screenshots/3-eq-txt.png)
 
-`\frac{}{}` bhinn, `\sqrt{}` root, `x^{2}` power, `\times` ×, `\div` ÷, `\Rightarrow` ⇒, `\pi` π, `\theta` θ … Poori list [FORMAT-HELP.txt](FORMAT-HELP.txt) mein hai.
+Supported: `\frac{}{}`, `\sqrt{}`, `x^{2}`, `x_{1}`, `\overline{}`, `\times`, `\div`, `\Rightarrow`, `\le`, `\ge`, `\pm`, `\pi`, `\theta`, `\angle`, `\text{}` and more. See [FORMAT-HELP.txt](FORMAT-HELP.txt) for the full list.
 
-### 3. "1. Equations check" dabaiye
+### 3. Click "1. Equations check"
 
-Saari equations ki ek photo banti hai (`eq-check.png`). PageMaker mein jaane se pehle har equation yahin dekh lijiye, kyunki galti pakadne ki sabse aasaan jagah yahi hai.
+The tool renders every equation onto one preview image (`eq-check.png`). Check it here, before typesetting, because this is the easiest place to catch mistakes.
 
-<img src="docs/screenshots/4-eq-check.png" alt="Equations check ki photo" width="260">
+<img src="docs/screenshots/4-eq-check.png" alt="Equation preview sheet" width="260">
 
-### 4. "2. PageMaker mein type karo" dabaiye
+### 4. Click "2. PageMaker mein type karo" (Type into PageMaker)
 
-Tool ye kaam apne aap karta hai:
+The tool then:
 
-1. `paper.txt` check karta hai. Galti ho to line number ke saath batata hai.
-2. Saari equations MathType files (`Equations\e01.wmf` …) mein banata hai.
-3. Kruti Dev text ki RTF file banata hai.
-4. PageMaker mein naya A4, 2-column file banata hai, ya jo file khuli hai uske end mein naya page jodta hai (pehle backup banta hai), aur text place karta hai.
-5. Har `[eNN]` ki jagah MathType equation lagata hai aur file save kar deta hai.
+1. Validates `paper.txt` and reports any errors with line numbers.
+2. Builds every equation as a MathType file (`Equations\e01.wmf` …).
+3. Generates a Kruti Dev RTF of the paper.
+4. Creates a new A4 two-column publication in PageMaker, or adds a page to the open one after backing it up, and places the text.
+5. Replaces each `[eNN]` marker with its MathType equation and saves the file.
 
-> Equations lagte waqt mouse/keyboard mat chhuiye (har equation lagbhag 1 second leti hai). Is dauraan PageMaker mein koi dusri file bhi mat kholiye.
+> While equations are being inserted, don't use the mouse or keyboard (about 1 second per equation), and don't open other files in PageMaker.
 
 ---
 
-## Zaroori software
+## Requirements
 
-- Windows (PowerShell 5.1, Windows ke saath aata hai)
+- Windows with PowerShell 5.1 (included with Windows)
 - Adobe PageMaker 7.0
 - MathType 5.x
 - Kruti Dev 010 font
 
-## Install
+## Installation
 
-1. Ye repo download kijiye (**Code → Download ZIP**) aur **Extract All** kijiye. Zip ke andar se mat chalaiye.
-2. `Setup.bat` par double-click kijiye.
-   - Desktop par **Sumit Paper Tool** shortcut ban jayega.
-   - Ye bata dega ki PageMaker, MathType aur Kruti Dev mile ya nahi.
-3. Pehli baar: shortcut kholiye → **Demo** → **2. PageMaker mein type karo**. Demo mein 4 sawal, 9 equations aur 1 figure hain.
+1. Download the repository (**Code → Download ZIP**) and choose **Extract All**. Don't run it from inside the ZIP.
+2. Double-click `Setup.bat`. It:
+   - creates a **Sumit Paper Tool** shortcut on the Desktop, and
+   - reports whether PageMaker, MathType and Kruti Dev were found.
+3. To try it, open the shortcut, click **Demo**, then **2. PageMaker mein type karo**. The demo paper has 4 questions, 9 equations and 1 figure.
 
-Apna paper: **Naya** → `paper.txt` aur `eq.txt` bhariye → **1.** → **2.**
-Paper folder `E:\MATHS` mein bante hain (agar hai), warna `Documents\Sumit Papers` mein.
+For your own paper, click **Naya** (New), fill in `paper.txt` and `eq.txt`, then click **1.** and **2.**
+Paper folders are created in `E:\MATHS` if it exists, otherwise in `Documents\Sumit Papers`.
 
 ## Buttons
 
-| Button | Kaam |
+The interface is in Hinglish. Here is what each button does:
+
+| Button | Action |
 |---|---|
-| **Demo** | Demo paper folder taiyar karta hai |
-| **Chuno** | Pehle se bana paper folder chuniye |
-| **Naya** | Naya folder + namoone wali `paper.txt` / `eq.txt` Notepad mein kholta hai |
-| **paper.txt / eq.txt kholo** | Dono files Notepad mein |
-| **1. Equations check** | Equations ki photo (`eq-check.png`) |
-| **2. PageMaker mein type karo** | Poora paper PageMaker mein |
-| **Format help** | Likhne ka poora tareeka ([FORMAT-HELP.txt](FORMAT-HELP.txt)) |
-
----
-
-## Folder structure
-
-```
-Sumit Paper Tool/
-├── Setup.bat / setup.ps1      Desktop shortcut + software check
-├── PaperTool.ps1              Main window (buttons, log)
-├── FORMAT-HELP.txt            paper.txt / eq.txt likhne ka tareeka
-├── PEHLE PADHO.txt            Install aur pehli baar chalane ke steps
-├── Demo Paper/                4 sawal, 9 equations, 1 figure ka demo
-│   ├── paper.txt, eq.txt
-│   ├── Diagrams/fig01.emf
-│   └── Equations/e01..e09.wmf
-├── template/                  "Naya" button ki namoona files
-└── scripts/
-    ├── latex-eq.ps1           LaTeX → MathType equation (.wmf) + eq-check.png
-    ├── make-paper-rtf.ps1     paper.txt → Kruti Dev RTF
-    ├── insert-eqs.ps1         PageMaker mein [eNN] ki jagah equations lagana
-    ├── pm-dde.ps1             PageMaker ko DDE se commands bhejna
-    ├── fig-template.ps1, pdf-pages.ps1
-    └── lib/                   find-apps, make-rtf.js, make-equations, copy-v
-```
+| **Demo** | Prepares the demo paper folder |
+| **Chuno** (Choose) | Selects an existing paper folder |
+| **Naya** (New) | Creates a new folder and opens template `paper.txt` / `eq.txt` in Notepad |
+| **paper.txt / eq.txt kholo** (Open) | Opens both files in Notepad |
+| **1. Equations check** | Builds the equation preview (`eq-check.png`) |
+| **2. PageMaker mein type karo** (Type into PageMaker) | Typesets the full paper in PageMaker |
+| **Format help** | Opens the input format guide ([FORMAT-HELP.txt](FORMAT-HELP.txt)) |
 
 ## Figures
 
-`Diagrams` folder mein `fig01.emf`, `fig02.emf` … rakhiye (CorelDRAW: File → Export → EMF) aur `paper.txt` mein `X|[आकृति 1]` likhiye. Chaudai 110 mm se kam rakhiye.
+Put figures in the paper's `Diagrams` folder as `fig01.emf`, `fig02.emf` … (CorelDRAW: File → Export → EMF) and reference them with `X|[आकृति 1]`. Keep figures narrower than 110 mm.
+
+---
+
+## Project structure
+
+```
+Sumit Paper Tool/
+├── Setup.bat / setup.ps1      Desktop shortcut and software check
+├── PaperTool.ps1              Main window (buttons and log)
+├── FORMAT-HELP.txt            Input format guide for paper.txt / eq.txt
+├── PEHLE PADHO.txt            Quick start (Hinglish)
+├── Demo Paper/                Demo: 4 questions, 9 equations, 1 figure
+│   ├── paper.txt, eq.txt
+│   ├── Diagrams/fig01.emf
+│   └── Equations/e01..e09.wmf
+├── template/                  Templates used by the "Naya" (New) button
+└── scripts/
+    ├── latex-eq.ps1           LaTeX → MathType equations (.wmf) + eq-check.png
+    ├── make-paper-rtf.ps1     paper.txt → Kruti Dev RTF
+    ├── insert-eqs.ps1         Replaces [eNN] markers with equations in PageMaker
+    ├── pm-dde.ps1             Sends commands to PageMaker over DDE
+    ├── fig-template.ps1, pdf-pages.ps1
+    └── lib/                   find-apps, make-rtf.js, make-equations, copy-v
+```
 
 ---
 
