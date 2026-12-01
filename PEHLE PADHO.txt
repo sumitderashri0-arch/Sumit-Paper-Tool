@@ -1,0 +1,30 @@
+SUMIT PAPER TOOL  -  Hindi Maths MCQ -> PageMaker (Kruti Dev + MathType)
+=====================================================================
+
+Zaroori (computer par install ho):
+  1. Adobe PageMaker 7.0
+  2. MathType 5.x
+  3. Kruti Dev 010 font
+
+Install:
+  1. Ye pura folder computer mein kahin bhi rakhiye (jaise D:\Sumit Paper Tool).
+     Zip hai to pehle "Extract All" kijiye - zip ke andar se mat chalaiye.
+  2. Setup.bat par double-click kijiye.
+     -> Desktop par "Sumit Paper Tool" shortcut ban jayega
+     -> PageMaker / MathType / Kruti Dev mile ya nahi, wo bata dega
+
+Pehli baar try (Demo):
+  1. Desktop se "Sumit Paper Tool" kholiye
+  2. "Demo" dabaiye   (4 sawal, 9 equations, 1 figure wala demo paper)
+  3. "1. Equations check" -> equations ki photo dekhiye
+  4. "2. PageMaker mein type karo" -> 1-2 minute, beech mein PageMaker mein click mat kijiye
+  5. Naya .pmd file ban jayega (demo folder ke bagal mein)
+
+Apna paper:
+  "Naya" -> paper.txt aur eq.txt bhariye -> "1." -> "2."
+  Likhne ka tareeka: "Format help" button (FORMAT-HELP.txt)
+
+Paper folder kahan bante hain:
+  E:\MATHS ho to wahan, warna  Documents\Sumit Papers
+
+Developed by Sumit

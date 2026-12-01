@@ -1,0 +1,62 @@
+PAGEMAKER PAPER TOOL - KAISE LIKHEIN
+====================================
+
+Har paper ka ek folder:   paper.txt  +  eq.txt  +  Diagrams\ (figures)
+Hindi UNICODE mein likhiye (Google Input Tools / Windows Hindi keyboard), Kruti Dev mein nahi.
+Tool khud Kruti Dev 010 mein badal deta hai.
+Notepad mein save karte waqt Encoding = UTF-8 rakhiye.
+
+
+1) paper.txt  - har line ek cheez, hisse "|" se alag
+------------------------------------------------------
+H|Heading (bold)
+Q|26.|Sawal ka text
+O|(A) pehla option|(B) doosra option
+O|(C) teesra option|(D) chautha option|(C)        <- aakhri hissa = sahi uttar (bold)
+V|Vyakhya ki line                                  <- pehli V line ke upar "व्याख्या :" apne aap
+X|Option jitni jagah chhod kar koi bhi line (sawal ka baaki hissa, figure)
+B|                                                 <- khaali line (har sawal ke baad)
+
+Text ke andar:
+  x^{2}   = upar chhota (power)        f_{i}  = neeche chhota
+  [e07]   = equation number 7 (eq.txt se MathType equation)
+  [आकृति 3]  = figure  Diagrams\fig03.emf
+  Ye nishaan seedhe chalte hain:  ×  ÷  ·  −  ⇒  ≤  ≥  ≠  π  θ  △  √  ≈  ∠
+
+Mat likhiye:  "|" (text ke andar)   →  (⇒ likhiye)   …  (... likhiye)   ₹  (Rs. likhiye)
+
+
+2) eq.txt  - har line ek equation (LaTeX)
+------------------------------------------
+e07|\frac{10}{27}
+e08|\frac{(2.3)^{3}-0.027}{(2.3)^{2}+0.69+0.09}=?
+e09|\sqrt{0.09}=0.3
+e10|(\frac{x_{1}+x_{2}}{2}, \frac{y_{1}+y_{2}}{2})
+
+  \frac{upar}{neeche}  bhinn          x^{2}  power        x_{1}  neeche
+  \sqrt{..}  root                     \overline{x}  upar line
+  ( ) [ ]  bracket apne aap bade     \times ×   \div ÷   \neq ≠   \Rightarrow ⇒
+  \le ≤  \ge ≥  \pm ±  \cdot ·  \angle ∠  \degree °  \pi π  \theta θ  \therefore ∴
+  \text{cm}  seedhe akshar (italic nahi).  HCF jaise shabd:  \text{H}\text{C}\text{F}
+
+Equation number paper.txt mein jis kram mein aate hain usi kram mein rakhiye (e01, e02, e03 ...).
+
+
+3) Figures / tables
+-------------------
+Diagrams folder mein  fig01.emf, fig02.emf ...  rakhiye (CorelDRAW: File > Export > EMF).
+paper.txt mein  X|[आकृति 1]  likhiye.
+Chaudai 110 mm se kam rakhiye (column ~93 mm, PageMaker EMF ko ~80% dikhata hai).
+
+
+4) Button
+---------
+Naya        -> naya folder + namune wali paper.txt / eq.txt Notepad mein khulti hain
+Chuno       -> pehle se bana folder chuniye
+1. Equations check  -> saari equations ki ek photo (eq-check.png) - galti yahin pakdiye
+2. PageMaker mein type karo
+     Naya file:  naam do (jaise E:\MATHS\Paper 5.pmd) - A4, 2 column
+     Khuli file: jo file PageMaker mein khuli hai uske end mein naya page (pehle backup copy banti hai)
+   Equations lagte waqt mouse/keyboard mat chhuiye (har equation ~1 second).
+
+Galti aaye to neeche ke box mein line number ke saath likha aata hai - wahi line theek karke dobara dabaiye.
